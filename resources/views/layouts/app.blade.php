@@ -1,21 +1,25 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Support Tracker</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login</title>
 
-    <style>
-        body { font-family: Arial; margin: 20px; background: #f5f5f5; }
-        .container { max-width: 900px; margin: auto; }
-        .card { background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; }
-        .btn { padding: 8px 12px; background: black; color: white; text-decoration: none; border-radius: 5px; }
-    </style>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
 
-<div class="container">
-    @yield('content')
-</div>
+    <h2>Login</h2>
+
+    <form method="POST" action="{{ route('login') }}">
+        @csrf
+
+        <input type="email" name="email" placeholder="Email">
+        <br><br>
+
+        <input type="password" name="password" placeholder="Password">
+        <br><br>
+
+        <button type="submit">Login</button>
+    </form>
 
 </body>
 </html>
