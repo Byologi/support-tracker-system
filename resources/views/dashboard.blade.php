@@ -323,6 +323,8 @@
 
 <a href="/activities/create" class="btn">Create Activity</a>
 
+<a href="/reports" class="btn">Reports</a>
+
 <form method="POST" action="{{ route('logout') }}" style="display:inline;">
     @csrf
     <button type="submit" class="btn">Logout</button>
