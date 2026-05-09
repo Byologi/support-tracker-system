@@ -1,0 +1,45 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('activity_updates', function (Blueprint $table) {
+            $table->id();
+
+            // Link to activity
+            $table->foreignId('activity_id')
+                  ->constrained('activities')
+                  ->onDelete('cascade');
+
+            // Who made the update
+            $table->foreignId('user_id')
+                  ->constrained('users')
+                  ->onDelete('cascade');
+
+            // Status of the activity
+            $table->enum('status', ['pending', 'done'])->default('pending');
+
+            // Remarks from staff
+            $table->text('remark')->nullable();
+
+            // Timestamp of update
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('activity_updates');
+    }
+};

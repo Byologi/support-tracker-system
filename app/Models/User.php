@@ -29,4 +29,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function activityUpdates()
+    {
+    return $this->hasMany(ActivityUpdate::class);
+    }
 }
