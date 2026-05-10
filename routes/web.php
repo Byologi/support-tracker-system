@@ -26,8 +26,18 @@ Route::get('/', function () {
 */
 
 Route::get('/dashboard', function () {
+    $today = now()->toDateString();
 
-    $activities = Activity::with(['updates.user', 'creator'])
+    $activities = Activity::with([
+            'updates' => function ($query) use ($today) {
+                $query->whereDate('created_at', $today)
+                    ->with('user');
+            },
+            'creator'
+        ])
+        ->whereHas('updates', function ($query) use ($today) {
+            $query->whereDate('created_at', $today);
+        })
         ->latest()
         ->get();
 
